@@ -1,10 +1,14 @@
 # memento_camera
 
 ## Button Lay outs.
-- [ ] Declare an array of menu options (led brightness, led color, resolution, filters).
-- [ ] Use the Left and Right buttons to index through that array of options.
-- [ ] Have the selected array refernece a corresponding array of options.
-- [ ] Use the Up and down Arrows to cycle through those corresponding arrays values.
+- [x] Declare an array of menu options (led brightness, led color, resolution, filters).
+- [x] Use the Left and Right buttons to index through that array of options.
+- [x] Have the selected array refernece a corresponding array of options.
+- [x] Use the Up and down Arrows to cycle through those corresponding arrays values.
+
+### Needs investigation, Bug in higher resolutions! Temp fix is in place only restoring partial functionality?
+[Link to Git Hub open Issue](https://github.com/adafruit/Adafruit_PyCamera/issues/1)
+[Link to Git Hub open Issue](https://github.com/adafruit/Adafruit_PyCamera/issues/1#issuecomment-3383575816)
 
 ### Needs investigation, can the camera support playback functionality on the display?
 - [ ] Use the left diplay button to turn on and off playback.

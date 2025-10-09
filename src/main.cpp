@@ -13,22 +13,8 @@ Adafruit_PyCamera pycamera;
 int selectedMenu = 0; // which menu item is active
 uint32_t currentLEDColor = 0x00FF0000;
 
-framesize_t displayResolution = FRAMESIZE_VGA;
-framesize_t captureResolution = FRAMESIZE_VGA;
-
-// framesize_t validSizes[] = {
-//   FRAMESIZE_QQVGA,
-//   FRAMESIZE_QVGA,
-//   FRAMESIZE_HVGA,
-//   FRAMESIZE_VGA,
-//   FRAMESIZE_SVGA,
-//   FRAMESIZE_XGA,
-//   FRAMESIZE_HD,
-//   FRAMESIZE_SXGA,
-//   FRAMESIZE_UXGA,
-//   FRAMESIZE_QXGA,
-//   FRAMESIZE_QSXGA
-// };
+framesize_t displayResolution = FRAMESIZE_QVGA;
+framesize_t captureResolution = FRAMESIZE_QXGA;
 
 struct MenuItem {
   String name;                     // Label
@@ -93,7 +79,7 @@ std::vector<MenuItem> menu = {
 
   {
     "RESO",
-    3,
+    9,
     {
       FRAMESIZE_QQVGA,
       FRAMESIZE_QVGA,
@@ -118,7 +104,7 @@ std::vector<MenuItem> menu = {
       "1280x1024",
       "1600x1200",
       "2048x1536",
-      "2560x1920"
+      "2560x1920 NA"
     },
     [](uint32_t value) { captureResolution = static_cast<framesize_t>(value); }
   }
@@ -148,7 +134,7 @@ void setup() {
     applyMenuSettings(i);  // apply defaults for all menus
   }
 
-  pycamera.photoSize(displayResolution);
+  // pycamera.photoSize = displayResolution;
   pycamera.setFramesize(displayResolution);
 
 
@@ -244,16 +230,15 @@ void loop() {
 
   if (pycamera.justPressed(SHUTTER_BUTTON)) {
     Serial.println("Snap!");
-    // pycamera.photoSize = captureResolution;
     if (pycamera.takePhoto("IMAGE", captureResolution)) {
       pycamera.fb->setCursor(120, 100);
       pycamera.fb->setTextSize(2);
       pycamera.fb->setTextColor(pycamera.color565(255, 255, 255));
       pycamera.fb->print("Snap!");
       pycamera.speaker_tone(100, 50); // tone1 - B5
-      // pycamera.blitFrame();
+      pycamera.blitFrame();
     }
-    // pycamera.photoSize = displayResolution;
+    pycamera.setFramesize(displayResolution);
   }
 
   delay(100);
