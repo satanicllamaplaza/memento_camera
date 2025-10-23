@@ -11,6 +11,11 @@
 [Link to Git Hub open Issue](https://github.com/adafruit/Adafruit_PyCamera/issues/1#issuecomment-3383575816)
 
 ### Needs investigation, can the camera support playback functionality on the display?
+- [ ] establish a state variable for camera sate (capture, preview).
+- [ ] Containerize the loop into if checks for camera state (capture, preview).
+- [ ] Make containers restrict photo sensor use to capture state.
+- [ ] build containerized (if else checks) for button presses.
+- [ ] Build an array of the photos on sd when preview mode is engadged.
 - [ ] Use the left diplay button to turn on and off playback.
 - [ ] In Display mode use the Left and Right buttons to scroll through the photos.
 - [ ] Use the Right displat button to perform a Delete or Select photo function.

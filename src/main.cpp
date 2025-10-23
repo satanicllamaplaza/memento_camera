@@ -116,8 +116,6 @@ void applyMenuSettings(int menuIndex = -1) {
   item.apply(item.options[item.currentIndex]);
 }
 
-#define IRQ 3 // probably drop maybe keep the measure for level tbd
-
 void setup() {
   Serial.begin(115200);
   // while (!Serial) yield();
@@ -136,11 +134,6 @@ void setup() {
 
   // pycamera.photoSize = displayResolution;
   pycamera.setFramesize(displayResolution);
-
-
-  pinMode(IRQ, INPUT_PULLUP);
-  attachInterrupt(  // probably drop maybe keep the measure for level tbd
-      IRQ, [] { Serial.println("IRQ!"); }, FALLING);
 }
 
 void loop() {
@@ -162,6 +155,18 @@ void loop() {
   // DRAW BOTTOM BAR
   pycamera.fb->fillRect(0, BUFFER_HIGHT - TEXT_BOX_HIGHT, BUFFER_WIDTH, TEXT_BOX_HIGHT, pycamera.color565(20, 10, 10));
 
+  MenuItem& item = menu[selectedMenu];
+  String menuNameStr  = item.name;
+  String menuValueStr = item.displayData[item.currentIndex];
+
+  pycamera.fb->setCursor(0, 220);
+  pycamera.fb->setTextSize(2);
+  pycamera.fb->setTextColor(pycamera.color565(206, 192, 144));
+  pycamera.fb->print(menuNameStr);
+  pycamera.fb->print(": ");
+  pycamera.fb->print(menuValueStr);
+
+  pycamera.blitFrame();
 
   // once the frame is captured we can draw ontot he framebuffer
   if (pycamera.justPressed(AWEXP_SD_DET)) {
@@ -183,35 +188,7 @@ void loop() {
     pycamera.fb->print(F("SD Card inserted"));
     delay(200);
   }
- 
-  // NOTE: XYZ positions for top menu bar
 
-  // float x_ms2, y_ms2, z_ms2;
-  // if (pycamera.readAccelData(&x_ms2, &y_ms2, &z_ms2)) {
-  //   // Serial.printf("X=%0.2f, Y=%0.2f, Z=%0.2f\n\r", x_ms2, y_ms2, z_ms2);
-  //   pycamera.fb->setCursor(0, 100);
-  //   pycamera.fb->setTextSize(2);
-  //   pycamera.fb->setTextColor(pycamera.color565(206, 192, 144));
-  //   pycamera.fb->print("3D: ");
-  //   pycamera.fb->print(x_ms2, 1);
-  //   pycamera.fb->print(", ");
-  //   pycamera.fb->print(y_ms2, 1);
-  //   pycamera.fb->print(", ");
-  //   pycamera.fb->print(z_ms2, 1);
-  // }
-
-  MenuItem& item = menu[selectedMenu];
-  String menuNameStr  = item.name;
-  String menuValueStr = item.displayData[item.currentIndex];
-
-  pycamera.fb->setCursor(0, 220);
-  pycamera.fb->setTextSize(2);
-  pycamera.fb->setTextColor(pycamera.color565(206, 192, 144));
-  pycamera.fb->print(menuNameStr);
-  pycamera.fb->print(": ");
-  pycamera.fb->print(menuValueStr);
-
-  pycamera.blitFrame();
   if (pycamera.justPressed(AWEXP_BUTTON_RIGHT)) {
     selectedMenu = (selectedMenu + 1) % menu.size();
   }
